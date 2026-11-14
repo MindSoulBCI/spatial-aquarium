@@ -1,0 +1,192 @@
+[
+  {
+    "source": "/Users/apple/Downloads/aquarium_bookcase.glb",
+    "source_hash": "3c8430b04eff368cee2f94c27de7ea7ff08f859da3ef86b9ea61f8e4f62f34a5",
+    "output": "ocean-bookcase.usdz",
+    "output_hash": "cf33bdf8732c8538302a8f9565661ffdb7a8c72d6deb4306bb08b72485bb9b84",
+    "credit": {
+      "author": "TRYFIELD (https://sketchfab.com/tryfield)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/aquarium-bookcase-c8e90f34d7854ad189aa6d50a8dd36d1",
+      "title": "Aquarium Bookcase"
+    },
+    "source_faces": 11446,
+    "export_faces": 11446,
+    "textures": [
+      {
+        "name": "Image_0",
+        "size": [
+          256,
+          1024
+        ]
+      },
+      {
+        "name": "Image_1",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "name": "Image_2",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "name": "Image_3",
+        "size": [
+          512,
+          1024
+        ]
+      },
+      {
+        "name": "Image_4",
+        "size": [
+          256,
+          128
+        ]
+      },
+      {
+        "name": "Image_5",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "size_m": 1.0,
+    "reduction": false
+  },
+  {
+    "source": "/Users/apple/Downloads/jellyfish.glb",
+    "source_hash": "cfac92f7c94a2b4ae4eb9c7b35833e8a14db98caeb76002aefff3933314af82e",
+    "output": "ocean-jelly-soft.usdz",
+    "output_hash": "bc43ebd43882f1de18add74683c6017ac7ecdcc501004430ed3c15ef73d2a1dd",
+    "credit": {
+      "author": "Solcito3D (https://sketchfab.com/solcito3D)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/jellyfish-da0cb4563bcf4c03b7a4b561ddeb1e92",
+      "title": "jellyfish"
+    },
+    "source_faces": 19560,
+    "export_faces": 19560,
+    "textures": [
+      {
+        "name": "Image_0",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "name": "Image_1",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "size_m": 0.85,
+    "reduction": false
+  },
+  {
+    "source": "/Users/apple/Downloads/jellyfish (1).glb",
+    "source_hash": "c14cb06f6edba5dd1765c8ee08557eb9022cb5508412dd37ba3520b2bea1b7da",
+    "output": "ocean-jelly-long.usdz",
+    "output_hash": "126914d086b1afefef9153e9bedec66ef6715f9f14ce06935c49d3f3f5f3d932",
+    "credit": {
+      "author": "The-Truhvanor (https://sketchfab.com/the-truhvanor)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/jellyfish-d9262b63d7e042c0a455dc5d84cda1f9",
+      "title": "Jellyfish"
+    },
+    "source_faces": 139360,
+    "export_faces": 139360,
+    "textures": [],
+    "size_m": 1.05,
+    "reduction": false
+  },
+  {
+    "source": "/Users/apple/Downloads/blaschka_glass_model_of_moon_jellyfish.glb",
+    "source_hash": "e5a711d9b39e3e490c081884f7b999a91330d45a9dea4deafe4dd43b8dfd90ca",
+    "output": "ocean-jelly-glass.usdz",
+    "output_hash": "2e99c1de2f0ef651faaee8abf7403163349e3bfb4dc48a531004397a9f4eee9c",
+    "credit": {
+      "author": "University of Dundee Museum Collections (https://sketchfab.com/uod_museums)",
+      "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+      "source": "https://sketchfab.com/3d-models/blaschka-glass-model-of-moon-jellyfish-0640443120fe4dbaad45e5ab77b5ea72",
+      "title": "Blaschka Glass Model of Moon Jellyfish"
+    },
+    "source_faces": 1436770,
+    "export_faces": 1436770,
+    "textures": [],
+    "size_m": 0.95,
+    "reduction": false
+  },
+  {
+    "source": "/Users/apple/Downloads/colorful_jellyfish.glb",
+    "source_hash": "ca1725c44feae8f8082ba8a6be6807e5a097131099882a648adb748b892e006f",
+    "output": "ocean-jelly-color.usdz",
+    "output_hash": "d78cf3a104fe5cabbc89e79e618900ee716bda1062a550d6b216d28c02fab6e1",
+    "credit": {
+      "author": "assetfactory (https://sketchfab.com/assetfactory)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/colorful-jellyfish-8534b59ebe2849efaa470394310c3204",
+      "title": "Colorful jellyfish"
+    },
+    "source_faces": 34560,
+    "export_faces": 34560,
+    "textures": [
+      {
+        "name": "Image_0",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "size_m": 0.9,
+    "reduction": false
+  },
+  {
+    "source": "/Users/apple/Downloads/humpback_whale.glb",
+    "source_hash": "72ee326bdd03ddd96a290fcd07a1afe564449de5ac740b8c4fb1ac2f0ae9f5bc",
+    "output": "ocean-whale.usdz",
+    "output_hash": "5d9ced13490fea49402524a6fb1214192fbbd4782b4aae5fa31b93584644eae0",
+    "credit": {
+      "author": "CARI'MAM (https://sketchfab.com/CARIMAM)",
+      "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+      "source": "https://sketchfab.com/3d-models/humpback-whale-f85fe853de6b4ff4a0bb3cfed2bc14a4",
+      "title": "Humpback whale"
+    },
+    "source_faces": 40728,
+    "export_faces": 40728,
+    "textures": [
+      {
+        "name": "Image_0",
+        "size": [
+          4096,
+          4096
+        ]
+      },
+      {
+        "name": "Image_1",
+        "size": [
+          4096,
+          4096
+        ]
+      },
+      {
+        "name": "Image_2",
+        "size": [
+          4096,
+          4096
+        ]
+      }
+    ],
+    "size_m": 2.2,
+    "reduction": false
+  }
+]

@@ -1,0 +1,3 @@
+# Set the Android SDK path for this machine.
+# Copy to local.properties and replace the value.
+sdk.dir=/absolute/path/to/Android/sdk
