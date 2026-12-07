@@ -1,8 +1,9 @@
 package cn.mindsoul.pico.aquarium.domain.usecase
 import cn.mindsoul.pico.aquarium.domain.model.*
+import cn.mindsoul.pico.aquarium.i18n.tr
 class GameUseCase {
  fun reduce(s:GameState,e:GameEvent):GameState=when(e){
- is GameEvent.Import->if(s.creatures.size>=12)s.copy(message="最多展示12只，请先删除一只")else s.copy(creatures=s.creatures+Creature(s.nextId,0,e.path,e.name),nextId=s.nextId+1,selected=s.nextId,message="已添加：${e.name}")
+ is GameEvent.Import->if(s.creatures.size>=12)s.copy(message=tr("最多展示12只，请先删除一只","Up to 12 creatures. Delete one first."))else s.copy(creatures=s.creatures+Creature(s.nextId,0,e.path,e.name),nextId=s.nextId+1,selected=s.nextId,message=tr("已添加：${e.name}","Added: ${MarineSpecies.displayName(e.name)}"))
  is GameEvent.Hide->if(s.creatures.none{it.id==e.id})s else s.copy(hidden=s.hidden+e.id,selected=null)
  is GameEvent.Show->s.copy(hidden=s.hidden-e.id,selected=e.id.takeIf{id->s.creatures.any{it.id==id}})
  is GameEvent.Delete->s.copy(creatures=s.creatures.filterNot{it.id==e.id},hidden=s.hidden-e.id,selected=s.selected.takeUnless{it==e.id})

@@ -1,9 +1,10 @@
 package cn.mindsoul.pico.aquarium.domain.model
+import cn.mindsoul.pico.aquarium.i18n.tr
 import java.time.LocalDate
 import java.time.DayOfWeek
 import java.time.temporal.TemporalAdjusters
 
-enum class RankingPeriod(val title:String){DAY("日榜"),WEEK("周榜"),MONTH("月榜")}
+enum class RankingPeriod(private val zh:String,private val en:String){DAY("日榜","Daily"),WEEK("周榜","Weekly"),MONTH("月榜","Monthly");val title:String get()=tr(zh,en)}
 data class DailySelection(val date:LocalDate,val category:String,val count:Int)
 data class RankedCategory(val name:String,val count:Int)
 object MarineRanking {

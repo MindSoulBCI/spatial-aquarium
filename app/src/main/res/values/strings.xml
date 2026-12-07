@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">空间水族馆</string>
+    <string name="app_name">Spatial Aquarium</string>
     <string name="mindsoul_account_api" translatable="false">https://mindsoul.cn/forum</string>
     <string name="mindsoul_app_id" translatable="false">spatial-aquarium</string>
 </resources>

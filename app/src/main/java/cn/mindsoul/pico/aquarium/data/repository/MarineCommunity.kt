@@ -2,6 +2,7 @@ package cn.mindsoul.pico.aquarium.data.repository
 import android.content.Context
 import android.content.SharedPreferences
 import cn.mindsoul.pico.aquarium.domain.model.DailySelection
+import cn.mindsoul.pico.aquarium.i18n.tr
 import java.time.LocalDate
 import java.time.ZoneId
 import org.json.JSONArray
@@ -34,10 +35,10 @@ object MarineCommunity {
  }.getOrDefault(emptyList())
  @Synchronized fun addWish(text:String):String {
   val clean=text.trim().filter{!it.isISOControl()||it=='\n'}
-  if(clean.isBlank())return "请输入想要的品类或模型"
-  if(clean.length>200)return "留言最多200字"
-  val rows=wishes();if(rows.size>=100)return "本机心愿墙已满，请删除旧留言后再添加"
-  val store=prefs?:return "本机存储尚未准备好"
+  if(clean.isBlank())return tr("请输入想要的品类或模型","Enter a species or model you want")
+  if(clean.length>200)return tr("留言最多200字","Up to 200 characters")
+  val rows=wishes();if(rows.size>=100)return tr("本机心愿墙已满，请删除旧留言后再添加","Wish wall is full. Delete old wishes first.")
+  val store=prefs?:return tr("本机存储尚未准备好","Local storage is not ready")
   val all=listOf(MarineWish(java.util.UUID.randomUUID().toString(),clean,today().toString()))+rows
   val array=JSONArray();all.forEach{array.put(JSONObject().put("id",it.id).put("text",it.text).put("date",it.date))}
   store.edit().putString("wishes",array.toString()).apply();revision.value+=1;return ""

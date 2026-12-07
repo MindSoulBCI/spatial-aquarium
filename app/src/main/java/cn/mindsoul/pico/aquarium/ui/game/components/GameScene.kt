@@ -1,4 +1,5 @@
 package cn.mindsoul.pico.aquarium.ui.game.components
+import cn.mindsoul.pico.aquarium.i18n.tr
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.Modifier
@@ -36,12 +37,12 @@ private class MarineScene {
  key(s.revision,immersive){
  val scene=remember{MarineScene()}
  var initialized by remember{mutableStateOf(false)}
- var message by remember{mutableStateOf("正在准备海洋空间…")}
+ var message by remember{mutableStateOf(tr("正在准备海洋空间…","Preparing the ocean…"))}
  DisposableEffect(scene){onDispose{scene.dispose()}}
  LaunchedEffect(initialized,s.creatures){if(initialized){
- try{message="正在加载海洋生物…";scene.sync?.invoke(s.creatures);message=if(s.creatures.isEmpty())"选择物种，添加你的第一只海洋生物"else"";readyCallback()}
+ try{message=tr("正在加载海洋生物…","Loading sea creatures…");scene.sync?.invoke(s.creatures);message=if(s.creatures.isEmpty())tr("选择物种，添加你的第一只海洋生物","Choose a species and add your first sea creature")else"";readyCallback()}
  catch(e:CancellationException){throw e}
- catch(e:Exception){message="加载失败：${e.message} · 可点击召回重试";android.util.Log.e("AquariumScene",message,e)}
+ catch(e:Exception){message=tr("加载失败：${e.message} · 可点击召回重试","Load failed: ${e.message} · Tap Recall to retry");android.util.Log.e("AquariumScene",message,e)}
  }}
  LaunchedEffect(initialized){if(initialized){var time=0f
  while(isActive){delay(33)
@@ -68,8 +69,8 @@ private class MarineScene {
  .pointerInput(scene){detectSpatialTransformGesture(context,targetedToEntity=TargetEntity.any()){scene.lastGesture=android.os.SystemClock.elapsedRealtime();scene.transform?.invoke(it)}},
  attachments={s.creatures.forEach{c->AttachmentPanel("marine-${c.id}"){
  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
- Button(onClick={send(GameEvent.Hide(c.id))}){Text("隐藏")}
- Button(onClick={send(GameEvent.Delete(c.id))}){Text("删除")}
+ Button(onClick={send(GameEvent.Hide(c.id))}){Text(tr("隐藏","Hide"))}
+ Button(onClick={send(GameEvent.Delete(c.id))}){Text(tr("删除","Delete"))}
  }
  }}},
  initial={content,attachments->
@@ -97,7 +98,7 @@ private class MarineScene {
  val anchor=Entity();fitted.addChild(anchor);anchor.addChild(visual)
  val vt=visual.components[TransformComponent::class.java]!!
  val b=visual.getVisualBounds(anchor);val extent=maxOf(b.size.x,b.size.y,b.size.z)
- check(extent>0f&&extent.isFinite()){"模型几何不可见"}
+ check(extent>0f&&extent.isFinite()){tr("模型几何不可见","Model geometry is not visible")}
  val scale=(if(c.species==4)1.05f else .60f)/extent
  vt.setScaleVector(Vector3(scale,scale,scale))
  val center=visual.getVisualBounds(anchor).center;val base=center*(-1f);vt.setPosition(base)

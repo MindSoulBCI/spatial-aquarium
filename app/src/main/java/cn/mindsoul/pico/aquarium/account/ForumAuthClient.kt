@@ -2,6 +2,8 @@ package cn.mindsoul.pico.aquarium.account
 
 import android.content.Context
 import cn.mindsoul.pico.aquarium.R
+import cn.mindsoul.pico.aquarium.i18n.tr
+import cn.mindsoul.pico.aquarium.i18n.trServer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -35,24 +37,25 @@ class ForumAuthClient(private val baseUrl: String, private val appId: String) {
             val status = connection.responseCode
             val stream = if (status in 200..299) connection.inputStream else connection.errorStream
             val raw = stream?.use { it.readBytes() } ?: ByteArray(0)
-            if (raw.size > 65536) throw AuthFailure("账号服务响应异常。")
+            if (raw.size > 65536) throw AuthFailure(tr("账号服务响应异常。", "Unexpected response from account service."))
             val json = if (raw.isEmpty()) JSONObject() else JSONObject(String(raw, Charsets.UTF_8))
             val code = json.optInt("code", if (status in 200..299) 200 else status)
             if (code != 200) {
                 val msg = json.optString("msg").ifBlank { null }
-                throw AuthFailure(msg ?: when (status) {
-                    401, 403 -> "登录凭据无效或会话已过期，请重新登录。"
-                    409 -> "该邮箱无法注册，请尝试登录。"
-                    429 -> "操作过于频繁，请稍后再试。"
-                    400, 422 -> "信息或验证码无效，请检查后重试。"
-                    else -> "账号服务暂时不可用，请稍后重试。"
-                })
+                val fallback = when (status) {
+                    401, 403 -> tr("登录凭据无效或会话已过期，请重新登录。", "Invalid credentials or session expired. Please sign in again.")
+                    409 -> tr("该邮箱无法注册，请尝试登录。", "This email cannot be registered. Try signing in.")
+                    429 -> tr("操作过于频繁，请稍后再试。", "Too many requests. Please try again later.")
+                    400, 422 -> tr("信息或验证码无效，请检查后重试。", "Invalid details or code. Please check and retry.")
+                    else -> tr("账号服务暂时不可用，请稍后重试。", "Account service unavailable. Please try again later.")
+                }
+                throw AuthFailure(if (msg == null) fallback else trServer(msg, fallback, "Account request failed. Please check your details and try again."))
             }
             json.optJSONObject("data") ?: JSONObject()
         } catch (e: AuthFailure) {
             throw e
         } catch (_: Exception) {
-            throw AuthFailure("无法连接账号服务，请检查网络后重试。")
+            throw AuthFailure(tr("无法连接账号服务，请检查网络后重试。", "Cannot reach account service. Check your network and retry."))
         } finally {
             connection.disconnect()
         }
@@ -65,12 +68,12 @@ class ForumAuthClient(private val baseUrl: String, private val appId: String) {
 
     private fun session(data: JSONObject): AuthSession {
         val token = data.optString("token").ifBlank { data.optString("accessToken") }
-        if (token.isBlank() || token.any { it == '\r' || it == '\n' }) throw AuthFailure("账号服务返回了无效会话。")
+        if (token.isBlank() || token.any { it == '\r' || it == '\n' }) throw AuthFailure(tr("账号服务返回了无效会话。", "Account service returned an invalid session."))
         return AuthSession(
             token = token,
             userId = data.opt("userId")?.toString().orEmpty(),
             email = data.optString("email"),
-            nickname = data.optString("nickname").ifBlank { data.optString("email").substringBefore('@').ifBlank { "用户" } },
+            nickname = data.optString("nickname").ifBlank { data.optString("email").substringBefore('@').ifBlank { tr("用户", "User") } },
         )
     }
 

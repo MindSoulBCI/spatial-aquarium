@@ -1,4 +1,5 @@
 package cn.mindsoul.pico.aquarium.ui.game
+import cn.mindsoul.pico.aquarium.i18n.tr
 import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelProvider
@@ -26,8 +27,8 @@ import kotlinx.coroutines.*
  LaunchedEffect(active,ticker){if(active&&ticker)while(isActive){delay(100);vm.onEvent(GameEvent.Tick(.1f))}}
  val enter:()->Unit={scope.launch{when(val result=nav.openStage("GameStage",StageStyle.Mixed)){
   OpenStageResult.Allowed->{nav.closeWindowContainer("MarineCommunity","community");nav.closeWindowContainer("MarineMedia","media");nav.closeWindowContainer("Devices","devices");nav.closeWindowContainer("EEG","eeg");vm.onEvent(GameEvent.Immersive(true));nav.openWindowContainer("Controls","controls")}
-  OpenStageResult.NotAllowed->vm.onEvent(GameEvent.Message("系统暂不允许进入空间体验"))
-  is OpenStageResult.Error->vm.onEvent(GameEvent.Message("打开失败：${result.reason}"))
+  OpenStageResult.NotAllowed->vm.onEvent(GameEvent.Message(tr("系统暂不允许进入空间体验","The system does not allow immersive mode right now")))
+  is OpenStageResult.Error->vm.onEvent(GameEvent.Message(tr("打开失败：${result.reason}","Failed to open: ${result.reason}")))
  }}}
  val exit:()->Unit={scope.launch{nav.restoreWindowContainer("GameHome");nav.closeStage();nav.closeWindowContainer("Controls","controls");vm.onEvent(GameEvent.Immersive(false))}}
  val brain:()->Unit={nav.openWindowContainer("Devices","devices");nav.openWindowContainer("EEG","eeg")}
